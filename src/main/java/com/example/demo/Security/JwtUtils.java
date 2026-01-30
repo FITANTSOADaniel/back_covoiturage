@@ -16,26 +16,25 @@ public class JwtUtils {
     // 🔒 Clé secrète : à stocker dans application.properties plus tard
     private static final String SECRET_KEY = "Jozo9nko9ufJJE6fJDhFRuuT8r3!JkE9xLmNq2vYbC5pZsA1dH4tRg";
 
-    // Génère la clé de signature JWT
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
     }
 
-    // ✅ Génération d’un token sans expiration, avec email comme identifiant principal
     public String generateToken(User user) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("id", user.getId());
-        claims.put("name", user.getName());// si ton User a un champ role
+        claims.put("name", user.getName());
+        claims.put("firstName", user.getFirstName());
+        claims.put("isDriver", user.getisDriver());
 
         return Jwts.builder()
                 .setClaims(claims)
-                .setSubject(user.getEmail())  // "sub" = email
+                .setSubject(user.getEmail())
                 .setIssuedAt(new Date())
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    // ✅ Récupère toutes les informations (claims) depuis un token
     public Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())
@@ -44,12 +43,10 @@ public class JwtUtils {
                 .getBody();
     }
 
-    // ✅ Récupère l’email (subject)
     public String extractEmail(String token) {
         return extractAllClaims(token).getSubject();
     }
 
-    // ✅ Vérifie si le token correspond bien à l'utilisateur
     public boolean validateToken(String token, String email) {
         final String tokenEmail = extractEmail(token);
         return tokenEmail.equals(email);

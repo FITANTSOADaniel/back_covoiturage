@@ -3,7 +3,7 @@ package com.example.demo.trajet;
 import com.example.demo.user.User;
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Entity
 public class Trajet {
@@ -12,9 +12,10 @@ public class Trajet {
     private Long id;
     private String depart;
     private String destination;
-    private LocalDateTime dateDepart;
+    private LocalDate dateDepart;
     private Double price;
     private int freePlace;
+    private String status;
 
     @ManyToOne
     @JoinColumn(name = "driver_id", referencedColumnName = "id")
@@ -23,16 +24,17 @@ public class Trajet {
     public Trajet() {
     }
 
-    public Trajet(String depart, String destination, LocalDateTime dateDepart, Double price, int freePlace, User driver) {
+    public Trajet(String depart, String destination, LocalDate dateDepart, Double price, int freePlace, User driver, String status) {
         this.depart = depart;
         this.destination = destination;
         this.dateDepart = dateDepart;
         this.price = price;
         this.freePlace = freePlace;
         this.driver = driver;
+        this.status = status;
     }
 
-    public Trajet(Long id, String depart, String destination, LocalDateTime dateDepart, Double price, int freePlace, User driver) {
+    public Trajet(Long id, String depart, String destination, LocalDate dateDepart, Double price, int freePlace, User driver, String status) {
         this.id = id;
         this.depart = depart;
         this.destination = destination;
@@ -40,6 +42,7 @@ public class Trajet {
         this.price = price;
         this.freePlace = freePlace;
         this.driver = driver;
+        this.status = status;
     }
 
     public Long getId() {
@@ -66,11 +69,11 @@ public class Trajet {
         this.destination = destination;
     }
 
-    public LocalDateTime getDateDepart() {
+    public LocalDate getDateDepart() {
         return dateDepart;
     }
 
-    public void setDateDepart(LocalDateTime dateDepart) {
+    public void setDateDepart(LocalDate dateDepart) {
         this.dateDepart = dateDepart;
     }
 
@@ -96,5 +99,13 @@ public class Trajet {
 
     public void setDriver(User driver) {
         this.driver = driver;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

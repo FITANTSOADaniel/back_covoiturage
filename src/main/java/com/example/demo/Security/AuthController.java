@@ -1,7 +1,9 @@
 package com.example.demo.Security;
 
+import com.example.demo.EmailSender;
 import com.example.demo.user.User;
 import com.example.demo.user.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -18,6 +20,8 @@ public class AuthController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtils jwtUtils;
+    @Autowired
+    private EmailSender emailSender;
 
     public AuthController(AuthenticationManager authManager,
                           UserRepository userRepository,
@@ -38,9 +42,10 @@ public class AuthController {
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(user);
+        emailSender.sendEmail(user.getEmail(), "Inscription", "Vous etes bien inscrit à la plateforme de covoiturage");
 
         String token = jwtUtils.generateToken(user);
-        return Map.of("message", "Utilisateur enregistré avec succès", "token", token);
+        return Map.of("token", token);
     }
 
     // ✅ LOGIN

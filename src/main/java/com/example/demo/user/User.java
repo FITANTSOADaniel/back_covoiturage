@@ -16,6 +16,9 @@ public class User {
     private String email;
     private String phone;
     private Boolean isDriver;
+    private Boolean isAdmin;
+    private Boolean isDeleted;
+    private String status;
 
     @OneToMany(mappedBy = "driver")
     private List<Trajet> trajets;
@@ -23,7 +26,7 @@ public class User {
     public User() {
     }
 
-    public User(Long id, String name, String firstName, String password, String email, String phone, Boolean isDriver) {
+    public User(Long id, String name, String firstName, String password, String email, String phone, Boolean isDriver, Boolean isAdmin, Boolean isDeleted, String status) {
         this.id = id;
         this.name = name;
         this.firstName = firstName;
@@ -31,15 +34,22 @@ public class User {
         this.email = email;
         this.phone = phone;
         this.isDriver = isDriver;
+        this.isAdmin = isAdmin;
+        this.isDeleted = isDeleted;
+        this.status = status;
     }
 
-    public User(String name, String firstName, String password, String email, String phone, Boolean isDriver) {
+    public User(String name, String firstName, String password, String email, String phone, Boolean isDriver,Boolean isAdmin, Boolean isDeleted, String status
+    ) {
         this.name = name;
         this.firstName = firstName;
         this.password = password;
         this.email = email;
         this.phone = phone;
         this.isDriver = isDriver;
+        this.isAdmin = isAdmin;
+        this.isDeleted = isDeleted;
+        this.status = status;
     }
 
     public Long getId() {
@@ -60,6 +70,13 @@ public class User {
 
     public String getFirstName() {
         return firstName;
+    }
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getStatus() {
+        return status;
     }
 
     public void setFirstName(String firstName) {
@@ -90,11 +107,25 @@ public class User {
         this.phone = phone;
     }
 
-    public Boolean getDriver() {
+    public Boolean getisDriver() {
         return isDriver;
     }
 
-    public void setDriver(Boolean driver) {
-        isDriver = driver;
+    public void setisDriver(Boolean isdriver) {
+        isDriver = isdriver;
+    }
+    public Boolean getisAdmin() {
+        return isAdmin;
+    }
+
+    public void setisAdmin(Boolean isadmin) {
+        isAdmin = isadmin;
+    }
+
+    public Boolean getisDeleted() {
+        return isDeleted;
+    }
+    public void setisDeleted(Boolean isdeleted) {
+        isDeleted = isdeleted;
     }
 }
